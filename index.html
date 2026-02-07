@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Rose Day Surprise 🌹</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+}
+
+/* ---------- PAGE 1 ---------- */
+#gardenPage {
+    background: linear-gradient(to bottom, #ff5f9e, #ff9a9e);
+    height: 100vh;
+    overflow: hidden;
+}
+
+#gardenPage h1,
+#gardenPage p {
+    color: white;
+}
+
+/* PORTRAIT RECTANGLE */
+.garden-box {
+    position: relative;
+    width: 350px;
+    height: 520px;
+    margin: 20px auto;
+    background: rgba(255,255,255,0.15);
+    border-radius: 25px;
+    backdrop-filter: blur(5px);
+}
+
+/* CENTER DOG */
+.center-dog {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 160px;
+    z-index: 2;
+}
+
+/* ROSES */
+.rose {
+    position: absolute;
+    width: 55px;
+    cursor: pointer;
+    animation: floatRose 6s infinite ease-in-out;
+}
+
+@keyframes floatRose {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+}
+
+/* ---------- PAGE 2 ---------- */
+#messagePage {
+    display: none;
+    background: linear-gradient(to bottom, #ff4d6d, #ff9a9e);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card {
+    background: #ffc1cc;
+    padding: 30px;
+    border-radius: 25px;
+    width: 320px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.dog {
+    width: 150px;
+}
+
+button {
+    margin-top: 15px;
+    background: #ff2f68;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="gardenPage">
+    <h1>🌹 Rose Garden</h1>
+    <p>Tap any rose to reveal its secret...</p>
+
+    <div class="garden-box">
+
+        <img src="https://i.pinimg.com/736x/f3/b7/ef/f3b7ef4a4e8374a09294c6a1c1289495.jpg" class="center-dog">
+        
+        
+
+        <!-- ROSES -->
+        <img src="https://png.pngtree.com/background/20250108/original/pngtree-beautiful-red-rose-and-petals-on-a-pink-background-picture-image_15381563.jpg"
+             class="rose" style="top:20px; left:20px" onclick="openMessage()">
+
+        <img src="https://png.pngtree.com/background/20250108/original/pngtree-beautiful-red-rose-and-petals-on-a-pink-background-picture-image_15381563.jpg"
+             class="rose" style="top:120px; left:10px" onclick="openMessage()">
+
+        <img src="https://png.pngtree.com/background/20250108/original/pngtree-beautiful-red-rose-and-petals-on-a-pink-background-picture-image_15381563.jpg"
+             class="rose" style="top:250px; left:15px" onclick="openMessage()">
+
+        <img src="https://png.pngtree.com/background/20250108/original/pngtree-beautiful-red-rose-and-petals-on-a-pink-background-picture-image_15381563.jpg"
+             class="rose" style="bottom:40px; left:30px" onclick="openMessage()">
+
+        <img src="https://png.pngtree.com/background/20250108/original/pngtree-beautiful-red-rose-and-petals-on-a-pink-background-picture-image_15381563.jpg"
+             class="rose" style="top:30px; right:25px" onclick="openMessage()">
+
+        <img src="https://png.pngtree.com/background/20250108/original/pngtree-beautiful-red-rose-and-petals-on-a-pink-background-picture-image_15381563.jpg"
+             class="rose" style="top:150px; right:15px" onclick="openMessage()">
+
+        <img src="https://png.pngtree.com/background/20250108/original/pngtree-beautiful-red-rose-and-petals-on-a-pink-background-picture-image_15381563.jpg"
+             class="rose" style="top:300px; right:20px" onclick="openMessage()">
+
+        <img src="https://png.pngtree.com/background/20250108/original/pngtree-beautiful-red-rose-and-petals-on-a-pink-background-picture-image_15381563.jpg"
+             class="rose" style="bottom:60px; right:35px" onclick="openMessage()">
+    </div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="messagePage">
+    <div class="card">
+        <img src="https://i.pinimg.com/1200x/09/08/08/090808371f412e71c068c82de34577f9.jpg" class="dog">
+
+        <h2>Shrii 💖</h2>
+
+        <p id="messageText"></p>
+
+        <button onclick="goBack()">TRY ANOTHER ROSE 🌹</button>
+    </div>
+</div>
+
+<script>
+const messages = [
+    "Happy Rose Day 🌹 You make my life bloom every day.",
+    "Like a rose, your love is rare and beautiful 💖",
+    "Every rose reminds me of your smile 🌸",
+    "You are the fragrance that makes my world sweet 🌹",
+    "My heart chose you, just like I chose this rose 💕",
+    "If love had a color, it would be the shade of your smile 🌷"
+];
+
+let index = 0;
+
+function openMessage() {
+    document.getElementById("messageText").innerText = messages[index];
+    index = (index + 1) % messages.length;
+
+    document.getElementById("gardenPage").style.display = "none";
+    document.getElementById("messagePage").style.display = "flex";
+}
+
+function goBack() {
+    document.getElementById("messagePage").style.display = "none";
+    document.getElementById("gardenPage").style.display = "block";
+}
+</script>
+
+</body>
+</html>
